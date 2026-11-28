@@ -1,7 +1,7 @@
 # Peptide Research Radar
 
 **TripleTen AI Automation | Final Project (Project 7)**
-**Tools:** n8n, RSS Feed Trigger, AI model (Message a Model node), JavaScript Code node, IF node, Google Sheets, Email
+**Tools:** n8n, RSS Feed Trigger, OpenAI (Message a Model node), JavaScript Code node, IF node, Google Sheets, Gmail
 
 ## Problem
 
@@ -13,12 +13,14 @@ An n8n workflow that does the searching, reading, and sorting for me. New studie
 
 ## How it works
 
+![n8n workflow diagram](screenshots/workflow-diagram.png)
+
 1. **RSS Feed Trigger** checks a PubMed search feed every hour for new studies.
 2. **Message a Model** summarizes each study and scores it against a rubric based on my channel's guardrails.
 3. **Code node (JavaScript)** splits the AI's answer into separate fields and sets the final status.
 4. **Google Sheets** logs every study with its summary, score, and status.
 5. **IF node** checks whether the study is a strong lead.
-6. **Email** sends strong leads to my inbox. Everything else stays in the sheet for review.
+6. **Gmail** sends strong leads to my inbox. Everything else stays in the sheet for review.
 
 ## Benefits
 
